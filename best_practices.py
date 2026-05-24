@@ -1,3 +1,4 @@
+import os
 """
 Best Practices Implementation for pharma_analytics.db
   1. Read-only service account (simulated via a restricted connection wrapper)
@@ -9,7 +10,7 @@ import sqlite3
 import json
 from datetime import date
 
-DB_PATH = "/home/claude/pharma_analytics.db"
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pharma_analytics.db")
 
 # ══════════════════════════════════════════════════════════════════════════
 #  1. PRE-AGGREGATED VIEWS
