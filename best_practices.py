@@ -308,7 +308,7 @@ class ReadOnlyConnection:
 
         import re
         # Split off any trailing ORDER BY ... [LIMIT ...] so they apply AFTER the filter
-        tail_match = re.search(r'(\s+ORDER\s+BY\s+.+?)(\s+LIMIT\s+\d+)?$', sql, re.IGNORECASE | re.DOTALL)
+        tail_match = re.search(r'((?:\s+ORDER\s+BY\s+.+?)?)((?:\s+LIMIT\s+\d+)?)$', sql, re.IGNORECASE | re.DOTALL)
         if tail_match:
             inner_sql = sql[:tail_match.start()]
             tail      = tail_match.group(0)
